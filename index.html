@@ -1377,7 +1377,7 @@
           </p>
 
           <p class="accion">
-            El anestesista hace lo suyo y me explica algo.
+            El anestesista me explica algo.
           </p>
 
           <p class="personaje">
@@ -2233,14 +2233,12 @@
               function () {
 
                 /*
-                  El tráfico sigue
-                  sonando durante este
-                  paso breve por
-                  Diagnóstico; se
-                  detiene justo al
-                  entrar a Quirófano
-                  (en irAQuirofanoDesdePerdida).
+                  El tráfico se corta
+                  al entrar a Diagnóstico,
+                  no hasta el quirófano.
                 */
+
+                audioTrafico.pause();
 
                 mostrarEscena(
                   escenaPerdida
@@ -2508,16 +2506,16 @@
             );
 
           L.tileLayer(
-            "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
             {
               subdomains:
-                "abcd",
+                "abc",
 
               maxZoom:
-                20,
+                19,
 
               attribution:
-                "&copy; OpenStreetMap contributors &copy; CARTO"
+                "&copy; OpenStreetMap contributors"
             }
           ).addTo(
             mapa
